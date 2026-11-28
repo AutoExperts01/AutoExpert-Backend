@@ -16,4 +16,5 @@ export const env = {
   port: Number(checkEnvironmentVariable("PORT")),
   node_env: checkEnvironmentVariable("NODE_ENV"),
   log_level: checkEnvironmentVariable("PINO_LOG_LEVEL"),
+  api_url: checkEnvironmentVariable("API_URL"),
 } as const;
