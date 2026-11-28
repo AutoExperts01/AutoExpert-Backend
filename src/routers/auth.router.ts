@@ -5,7 +5,7 @@ export const authRouters = Router();
 
 authRouters.post(
   "/register",
-  async (req: Request, res: Response, next: NextFunction) => {
+  async (_req: Request, _res: Response, next: NextFunction) => {
     try {
       await registerUser();
     } catch (error) {
@@ -16,7 +16,7 @@ authRouters.post(
 
 authRouters.post(
   "/login",
-  async (req: Request, res: Response, next: NextFunction) => {
+  async (_req: Request, _res: Response, next: NextFunction) => {
     try {
       await loginUser();
     } catch (error) {
