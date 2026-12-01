@@ -1,17 +1,23 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { loginUser, registerUser } from "../services/auth.services";
-import { LoginSchema } from "../validations/auth.validations";
-import { AppError } from "../lib/app-error";
+import { loginSchema, registerSchema } from "../validations/auth.validations";
 import { validationErrorFormat } from "../lib/logger";
-import { LoginType } from "../types/auth.types";
+import { LoginType, RegisterType } from "../types/auth.types";
 
 export const authRouters = Router();
 
 authRouters.post(
   "/register",
-  async (_req: Request, _res: Response, next: NextFunction) => {
+  async (req: Request, _res: Response, next: NextFunction) => {
     try {
-      await registerUser();
+      const parsedBody = registerSchema.safeParse(req.body);
+
+      if (!parsedBody.success) {
+        validationErrorFormat(parsedBody.error);
+      }
+
+      const { name, email, password } = parsedBody.data as RegisterType;
+      await registerUser(name, email, password);
     } catch (error) {
       next(error);
     }
@@ -22,7 +28,7 @@ authRouters.post(
   "/login",
   async (req: Request, _res: Response, next: NextFunction) => {
     try {
-      const parsedBody = LoginSchema.safeParse(req.body);
+      const parsedBody = loginSchema.safeParse(req.body);
 
       if (!parsedBody.success) {
         validationErrorFormat(parsedBody.error);
