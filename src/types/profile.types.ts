@@ -1,5 +1,5 @@
-import { Register } from "./auth.types";
+import { RegisterType } from "./auth.types";
 
-export type Profile = Register & {
-  name: string
-}
+export type Profile = RegisterType & {
+  name: string;
+};
